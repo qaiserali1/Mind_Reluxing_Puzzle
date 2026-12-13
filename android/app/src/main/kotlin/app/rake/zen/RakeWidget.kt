@@ -1,4 +1,4 @@
-package app.rake.game
+package app.rake.zen
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -21,7 +21,6 @@ class RakeWidget : AppWidgetProvider() {
             val patternName = widgetData.getString("daily_pattern_name", "Zen Waves")
             views.setTextViewText(R.id.widget_pattern_name, patternName)
 
-            // Open app on widget click
             val intent = Intent(context, MainActivity::class.java).apply {
                 action = Intent.ACTION_VIEW
             }
@@ -35,4 +34,3 @@ class RakeWidget : AppWidgetProvider() {
         }
     }
 }
-
