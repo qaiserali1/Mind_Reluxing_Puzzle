@@ -15,7 +15,7 @@ class SeasonalEvent {
   final List<InspirationPattern> specialPatterns;
 
   String get title => name;
-  String get description => '${specialTheme.name} sand & ${specialPatterns.length} patterns';
+  String get description => '${specialTheme.id} sand & ${specialPatterns.length} patterns';
 
   const SeasonalEvent({
     required this.id,
