@@ -33,7 +33,7 @@ void main() async {
   await AudioService.init();
 
   // 3. HapticService (unconditional base)
-  HapticService.enabled = StorageService.getHaptic();
+  HapticService.enabled = StorageService.getHapticsEnabled();
 
   // 4. LocalizationService (unconditional)
   await EasyLocalization.ensureInitialized();

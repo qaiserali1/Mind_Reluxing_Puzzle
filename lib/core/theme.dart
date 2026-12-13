@@ -230,7 +230,7 @@ class AppTheme {
         scrolledUnderElevation: 0,
         iconTheme: IconThemeData(color: sandTheme.textPrimary),
       ),
-      dialogTheme: DialogTheme(
+      dialogTheme: DialogThemeData(
         backgroundColor: sandTheme.cardSurface,
         elevation: 8,
         shape: RoundedRectangleBorder(

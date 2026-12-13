@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:games_services/games_services.dart';
+import 'package:games_services/games_services.dart' as gs;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/theme.dart';
@@ -18,8 +18,8 @@ class AchievementService {
   /// Attempts silent authentication with Apple Game Center / Google Play Games.
   static Future<void> initPlatformGames() async {
     try {
-      await GameAuth.signIn();
-      _gamesServicesSignedIn = await GameAuth.isSignedIn;
+      await gs.GameAuth.signIn();
+      _gamesServicesSignedIn = await gs.GameAuth.isSignedIn;
     } catch (_) {
       _gamesServicesSignedIn = false;
     }
@@ -67,7 +67,7 @@ class AchievementService {
   static Future<void> _syncToPlatform(String id) async {
     if (!_gamesServicesSignedIn) return;
     try {
-      await Achievements.unlock(achievement: Achievement(androidID: id, iOSID: id));
+      await gs.Achievements.unlock(achievement: gs.Achievement(androidID: id, iOSID: id));
     } catch (_) {}
   }
 
